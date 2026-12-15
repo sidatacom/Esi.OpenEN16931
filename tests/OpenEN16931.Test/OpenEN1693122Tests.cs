@@ -683,7 +683,6 @@ namespace s2industries.ZUGFeRD.Test
             Assert.AreEqual(loadedInvoice.Profile, Profile.XRechnung);
         } // !TestXRechnung2()
 
-
         [TestMethod]
         public void TestCreateInvoice_WithProfileEReporting()
         {

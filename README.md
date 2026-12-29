@@ -25,141 +25,20 @@ Esi.OpenEN16931 is a community-driven collection of implementations, validators,
 
 - provides developers, integrators, and public authorities with ready reference implementations, validation tools, and test data;
 - promotes interoperability through shared mappings, rules, and examples;
-- makes upstream projects discoverable and consolidates their usage via git submodules under `origins/`.
+- keeps the upstream implementations and test data required by this repository available as targeted git submodules under `origins/`.
 
-The repository tracks upstream projects as git submodules, ships documentation and helper scripts (for example, to add submodules), and simplifies finding, comparing, and reusing existing solutions.
+The repository tracks only the upstream submodules used for runtime implementation, source provenance, or validation fixtures.
 
-## Submodule catalog - 62 projects
+## Retained Submodules - 4 projects
 
-The country mapping below is the primary catalog view. It makes the relationship explicit for every country. Shared repositories are repeated on each applicable country row; they are not separate national implementations. `No country-specific submodule` means that the syntax or profile is documented, but this catalog does not currently contain a dedicated implementation for it.
+The repository keeps only submodules that provide runtime implementation, source provenance, or validation fixtures.
 
-| Country | Syntax/profile | Schemas, rules and test data | Codebases, validators and tools |
-|---------|----------------|------------------------------|----------------------------------|
-| Austria | `ebInterface`; UBL/Peppol | `phax/phive-rules` | `phax/ph-ubl` |
-|  |  | `phax/phive-rules-foundations` | `itplr-kosit/validator` |
-|  |  | `austriapro/ebinterface-ubl-mapping` | — |
-|  |  | `austriapro/ebinterface-xrechnung-mapping` | — |
-| Belgium | UBL 2.1; Peppol BIS / UBL.BE | `ConnectingEurope/eInvoicing-EN16931` | `itplr-kosit/validator` |
-|  |  | `itplr-kosit/validator-configuration-bis` | `phax/phase4` |
-|  |  | `phax/phive-rules` (module `phive-rules-ublbe`) | `phax/ph-ubl` |
-| Bulgaria | UBL 2.1 and CII 16B/D16B | `ConnectingEurope/eInvoicing-EN16931` | `itplr-kosit/validator` |
-|  |  | `itplr-kosit/validator-configuration-bis` | `phax/phase4` |
-|  |  | `phax/phive-rules` | `phax/ph-ubl` |
-|  |  | — | `phax/en16931-cii2ubl` |
-| Croatia | UBL 2.1 and CII 16B/D16B; Croatian CIUS | `ConnectingEurope/eInvoicing-EN16931` | `itplr-kosit/validator` |
-|  |  | `itplr-kosit/validator-configuration-bis` | `phax/phase4` |
-|  |  | `phax/phive-rules` | `phax/ph-ubl` |
-|  |  | — | `phax/en16931-cii2ubl` |
-| Cyprus | UBL 2.1; Peppol BIS | `ConnectingEurope/eInvoicing-EN16931` | `itplr-kosit/validator` |
-|  |  | `itplr-kosit/validator-configuration-bis` | `phax/phase4` |
-|  |  | `phax/phive-rules` | `phax/ph-ubl` |
-| Czechia | ISDOC; UBL 2.1; EDIFACT | `phax/phive-rules-foundations` | `deltazero-cz/node-isdoc` |
-|  |  | — | `isdoc/isdoc.pdf` |
-|  |  | — | `adawolfa/isdoc` |
-|  |  | — | `itplr-kosit/validator` |
-|  |  | — | `phax/ph-ubl` |
-| Denmark | OIOUBL; UBL 2.1; Peppol BIS | `ibistic/oioubl-schematron` | `itplr-kosit/validator` |
-|  |  | `ConnectingEurope/eInvoicing-EN16931` | `phax/phase4` |
-|  |  | `phax/phive-rules` | `phax/ph-ubl` |
-| Estonia | UBL 2.1; national XML option | `ConnectingEurope/eInvoicing-EN16931` | `thorgate/estonian_e_invoice` |
-|  |  | `phax/phive-rules` | `internetee/e_invoice` |
-|  |  | — | `itplr-kosit/validator` |
-| Finland | Finvoice; TEAPPSXML; UBL 2.1 and CII 16B/D16B | `phax/phive-rules-foundations` | `codemasteroy/py-finvoice` |
-|  |  | `ConnectingEurope/eInvoicing-EN16931` | `samiljin/finvoice` |
-|  |  | `phax/phive-rules` | `phax/en16931-cii2ubl` |
-|  |  | — | `itplr-kosit/validator` |
-| France | French CIUS over UBL/CII; Factur-X | `atgp/factur-x` | `mahdiabderraouf/facturx-php` |
-|  |  | `Tiime-Software/Factur-X` | `facturx` |
-|  |  | `ConnectingEurope/eInvoicing-EN16931` | `factur-x` |
-|  |  | `phax/phive-rules` | `phax/en16931-cii2ubl` |
-| Germany | XRechnung over UBL/CII; Factur-X/ZUGFeRD | `itplr-kosit/validator-configuration-xrechnung` | `itplr-kosit/validator` |
-|  |  | `itplr-kosit/xrechnung-testsuite` | `stephanstapel/ZUGFeRD-csharp` |
-|  |  | `itplr-kosit/xrechnung-schematron` | `horstoeko/zugferd` |
-|  |  | `LandrixSoftware/validator-configuration-zugferd` | `easybill/e-invoicing` |
-|  |  | `ConnectingEurope/eInvoicing-EN16931` | `itplr-kosit/xrechnung-visualization` |
-|  |  | — | `easybill/zugferd-php` |
-|  |  | — | `LandrixSoftware/XRechnung-for-Delphi` |
-|  |  | — | `zfutura/pycheval` |
-|  |  | — | `digineo/xrechnung` |
-|  |  | — | `horstoeko/zugferdublbridge` |
-|  |  | — | `kyr0/easy-erechnung` |
-|  |  | — | `koozala/pacioli` |
-|  |  | — | `horstoeko/invoicesuite` |
-|  |  | — | `easybill/en16931-validator` |
-|  |  | — | `NikolaiMe/factur-x-kit` |
-|  |  | — | `LandrixSoftware/ZUGFeRD-for-Delphi` |
-|  |  | — | `mustangproject` |
-|  |  | — | `gflohr/e-invoice-eu` |
-|  |  | — | `pretix/python-drafthorse` |
-|  |  | — | `ZUGFeRD/REST-Converter` |
-|  |  | — | `eu_einvoice` |
-| Greece | UBL 2.1; Peppol BIS | `ConnectingEurope/eInvoicing-EN16931` | `itplr-kosit/validator` |
-|  |  | `itplr-kosit/validator-configuration-bis` | `phax/phase4` |
-|  |  | `phax/phive-rules` | `phax/ph-ubl` |
-| Hungary | UBL 2.1; Peppol/exchange options; NAV XML reporting | `ConnectingEurope/eInvoicing-EN16931` | `itplr-kosit/validator` |
-|  |  | `itplr-kosit/validator-configuration-bis` | `phax/phase4` |
-|  |  | `phax/phive-rules` | `phax/ph-ubl` |
-| Ireland | UBL 2.1 and CII 16B/D16B; Peppol BIS | `ConnectingEurope/eInvoicing-EN16931` | `itplr-kosit/validator` |
-|  |  | `itplr-kosit/validator-configuration-bis` | `phax/phase4` |
-|  |  | `phax/phive-rules` | `phax/ph-ubl` |
-|  |  | — | `phax/en16931-cii2ubl` |
-| Italy | FatturaPA | `phax/phive-rules-foundations` | `italia/fatturapa-testsdi` |
-|  |  | — | `italia/fatturapa-php-sdk` |
-|  |  | — | `italia/fatturapa-python` |
-| Latvia | UBL 2.1; EN 16931/Peppol | `ConnectingEurope/eInvoicing-EN16931` | `itplr-kosit/validator` |
-|  |  | `itplr-kosit/validator-configuration-bis` | `phax/phase4` |
-|  |  | `phax/phive-rules` | `phax/ph-ubl` |
-| Lithuania | UBL 2.1; EN 16931/Peppol; SABIS | `ConnectingEurope/eInvoicing-EN16931` | `itplr-kosit/validator` |
-|  |  | `itplr-kosit/validator-configuration-bis` | `phax/phase4` |
-|  |  | `phax/phive-rules` | `phax/ph-ubl` |
-| Luxembourg | UBL 2.1 and CII 16B/D16B; Peppol BIS | `ConnectingEurope/eInvoicing-EN16931` | `itplr-kosit/validator` |
-|  |  | `itplr-kosit/validator-configuration-bis` | `phax/phase4` |
-|  |  | `phax/phive-rules` | `phax/ph-ubl` |
-|  |  | — | `phax/en16931-cii2ubl` |
-| Malta | UBL 2.1; Peppol BIS | `ConnectingEurope/eInvoicing-EN16931` | `itplr-kosit/validator` |
-|  |  | `itplr-kosit/validator-configuration-bis` | `phax/phase4` |
-|  |  | `phax/phive-rules` | `phax/ph-ubl` |
-| Netherlands | UBL 2.1; NLCIUS, UBL-OHNL and SI-UBL | `ibistic/oioubl-schematron` | `itplr-kosit/validator` |
-|  |  | `ConnectingEurope/eInvoicing-EN16931` | `phax/phase4` |
-|  |  | `phax/phive-rules` | `phax/ph-ubl` |
-| Poland | UBL 2.1; Peppol Polish extensions; KSeF/PEF | `ConnectingEurope/eInvoicing-EN16931` | `itplr-kosit/validator` |
-|  |  | `itplr-kosit/validator-configuration-bis` | `phax/phase4` |
-|  |  | `phax/phive-rules` | `phax/ph-ubl` |
-| Portugal | UBL 2.1 and CII 16B/D16B; CIUS-PT | `ConnectingEurope/eInvoicing-EN16931` | `itplr-kosit/validator` |
-|  |  | `itplr-kosit/validator-configuration-bis` | `phax/phase4` |
-|  |  | `phax/phive-rules` | `phax/ph-ubl` |
-|  |  | — | `phax/en16931-cii2ubl` |
-| Romania | UBL 2.1 and CII 16B/D16B; RO_CIUS | `ConnectingEurope/eInvoicing-EN16931` | `itplr-kosit/validator` |
-|  |  | `itplr-kosit/validator-configuration-bis` | `phax/phase4` |
-|  |  | `phax/phive-rules` | `phax/ph-ubl` |
-|  |  | — | `phax/en16931-cii2ubl` |
-| Slovakia | UBL 2.1 and CII 16B/D16B; Peppol | `ConnectingEurope/eInvoicing-EN16931` | `itplr-kosit/validator` |
-|  |  | `itplr-kosit/validator-configuration-bis` | `phax/phase4` |
-|  |  | `phax/phive-rules` | `phax/ph-ubl` |
-|  |  | — | `phax/en16931-cii2ubl` |
-| Slovenia | e-SLOG; UBL 2.1; EN 16931/Peppol | `phax/phive-rules` | `MPrtenjak/MNetESlog` |
-|  |  | `ConnectingEurope/eInvoicing-EN16931` | `itplr-kosit/validator` |
-|  |  | — | `phax/phase4` |
-|  |  | — | `phax/ph-ubl` |
-| Spain | Facturae | `phax/phive-rules-foundations` | `itplr-kosit/validator` |
-|  |  | — | `phax/ph-ubl` |
-| Sweden | UBL 2.1; Peppol BIS; SFTI guidance | `ConnectingEurope/eInvoicing-EN16931` | `itplr-kosit/validator` |
-|  |  | `itplr-kosit/validator-configuration-bis` | `phax/phase4` |
-|  |  | `phax/phive-rules` | `phax/ph-ubl` |
-| International / multi-country | Cross-border Factur-X, EN 16931, UBL and CII tooling | `ConnectingEurope/eInvoicing-EN16931` | `sashokfestival/DAXon` |
-|  |  | `phax/phive-rules` | `num-num/ubl-invoice` |
-|  |  | `phax/phive-rules-foundations` | `phax/phase2` |
-|  |  | — | `phax/phive` |
-|  |  | — | `phax/peppol-commons` |
-|  |  | — | `stafyniaksacha/facturx` |
-|  |  | — | `speedata/einvoice` |
-|  |  | — | `InvoiceXML/facturx-api-examples` |
-|  |  | — | `Youniwemi/digital-invoice` |
-|  |  | — | `facturx-engine/facturx-engine` |
-|  |  | — | `en16931-visualization` |
-|  |  | — | `phax/en16931-cii2ubl` |
-
-The repository catalog above contains each configured submodule exactly once.
+| Submodule | Role |
+|---|---|
+| `origins/sashokfestival/DAXon` | Runtime XSLT/Schematron implementation referenced by `Esi.OpenEN16931` and solution projects. |
+| `origins/stephanstapel/ZUGFeRD-csharp` | Source-basis reference for the incorporated ZUGFeRD model and writer implementation. |
+| `origins/itplr-kosit/xrechnung-testsuite` | Official KoSIT invoice fixtures used by Germany validation tests. |
+| `origins/itplr-kosit/validator-configuration-xrechnung` | KoSIT CEN mutation-test configuration used by Germany validation tests. |
 
 ## Validation
 
